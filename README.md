@@ -36,16 +36,7 @@
 ---
 
 ## Screenshot
-
-<p align="center">
-  <img src="docs/images/web-4.0.png" alt="MoliOptimizer Web 4.0 - Ottimizzazioni" width="900">
-</p>
-
 <p align="center"><sub>MoliOptimizer Web 4.0 su Windows: piano personalizzato, stato del PC e console del motore.</sub></p>
-
-<p align="center">
-  <img src="docs/images/android-4.0.png" alt="MoliOptimizer 4.0 su Android" width="300">
-</p>
 
 <p align="center"><sub>MoliOptimizer 4.0 su Android: azioni per processi, RAM, avvio, animazioni e cache di sistema.</sub></p>
 
