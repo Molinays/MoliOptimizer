@@ -4,9 +4,9 @@ Questo documento serve a richiedere la riclassificazione di MoliOptimizer a McAf
 
 ## Dati dell'applicazione
 
-- Prodotto: MoliOptimizer v4.0 (web) e MoliOptimizerFast v4.0 (PowerShell)
+- Prodotto: MoliOptimizer v4.5 (web) e MoliOptimizerFast v4.5 (PowerShell)
 - Autore: Molinays
-- Versione: 4.0.0
+- Versione: 4.5.0
 - Repository: https://github.com/Molinays/MoliOptimizer
 - Release: https://github.com/Molinays/MoliOptimizer/releases
 - Tipo: ottimizzatore Windows con GUI web e GUI classica
@@ -33,7 +33,7 @@ MoliOptimizer:
 - salva un backup in `%ProgramData%\MoliOptimizer` e permette il ripristino;
 - usa PowerShell per le operazioni di sistema e richiede l'elevazione per registro, servizi, Appx e alimentazione;
 - nell'edizione web serve la GUI a WebView2 tramite risorse intercettate, senza aprire un server HTTP locale;
-- la release 4.0 usa payload Fast e Web cifrati; la variante trasparente per l'analisi si crea con `Build-All.ps1 -Transparent`; non usa `ps2exe` e non è un packer di evasione;
+- la release 4.5 usa payload Fast e Web cifrati; la variante trasparente per l'analisi si crea con `Build-All.ps1 -Transparent`; non usa `ps2exe` e non è un packer di evasione;
 - non installa servizi persistenti, non crea driver e non stabilisce connessioni di comando e controllo;
 - contatta GitHub solo per il controllo aggiornamenti e usa i collegamenti ufficiali per winget e ISO.
 
@@ -86,13 +86,13 @@ Selezionare la segnalazione come falso positivo, allegare il file della release 
 
 ## Testo pronto per la segnalazione
 
-> Oggetto: False positive report - MoliOptimizer v4.0 - Molinays
+> Oggetto: False positive report - MoliOptimizer v4.5 - Molinays
 >
-> We are reporting a false positive for MoliOptimizer v4.0, a Windows optimization application published by Molinays.
+> We are reporting a false positive for MoliOptimizer v4.5, a Windows optimization application published by Molinays.
 >
 > File: [nome file]
 > SHA-256: [hash della build firmata]
-> Version: 4.0.0
+> Version: 4.5.0
 > Detection: [nome esatto McAfee/SecureAge]
 > VirusTotal: [link al report]
 >
@@ -105,7 +105,7 @@ Selezionare la segnalazione come falso positivo, allegare il file della release 
 ## Dopo l'invio
 
 - Non disattivare McAfee, SecureAge o Defender e non aggiungere esclusioni.
-- La release 4.0 cifra il payload: UI, bridge e script non sono recuperabili come file in chiaro, ma l'offuscamento non è pensato per eludere il motore. Se il vendor chiede una build non offuscata per l'analisi, fornire `Build-All.ps1 -Transparent` insieme all'artefatto firmato.
+- La release 4.5 cifra il payload: UI, bridge e script non sono recuperabili come file in chiaro, ma l'offuscamento non è pensato per eludere il motore. Se il vendor chiede una build non offuscata per l'analisi, fornire `Build-All.ps1 -Transparent` insieme all'artefatto firmato.
 - Ricaricare il file su VirusTotal dopo la risposta del vendor e verificare che le due rilevazioni siano sparite.
-- la build 4.0 ha già rimosso `ps2exe` (Fast), il server HTTP locale (Web) e il launcher .NET esterno (WebSingle); se un motore continua a rilevare, il passo successivo è la firma trusted e la riclassificazione vendor, non un ulteriore imballaggio.
-- i file 4.0 hanno hash nuovi: vanno ricaricati su VirusTotal per una nuova analisi.
+- la build 4.5 ha già rimosso `ps2exe` (Fast), il server HTTP locale (Web) e il launcher .NET esterno (WebSingle); se un motore continua a rilevare, il passo successivo è la firma trusted e la riclassificazione vendor, non un ulteriore imballaggio.
+- i file 4.5 hanno hash nuovi: vanno ricaricati su VirusTotal per una nuova analisi.
