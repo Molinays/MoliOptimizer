@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Ottimizzazione Windows su misura, con backup e ripristino.</strong><br>
-  Due edizioni Windows con lo stesso motore, più un'app Android nativa (in beta).
+  Due edizioni Windows con lo stesso motore, più un'app Android nativa.
 </p>
 
 <p align="center">
@@ -53,6 +53,11 @@
 
 ## Novità in 4.0
 
+- **Avvio con stato reale.** All'apertura compare una schermata di caricamento con barra e percentuale: le fasi sono interfaccia, cataloghi, connessione al motore e scansione del PC. La finestra si apre solo a scansione conclusa, quindi il piano è già pronto.
+- **Attivazione completa.** La scheda legge stato, edizione, versione e build, canale, chiave parziale, scadenza e ora dell'ultimo controllo, sia per Windows sia per Office. Se la lettura fallisce lo dice e permette di riprovare. Nessun attivatore: solo strumenti Microsoft ufficiali.
+- **Pericolosa sistemata.** Il pannello delle ottimizzazioni estreme ora scorre davvero, con barra dei comandi sempre visibile e layout adattivo.
+- **Interfaccia più sobria.** Palette neutra, meno riquadri, meno effetti: la stessa GUI su web e classica.
+- **Nuove ottimizzazioni.** 2 servizi, 4 voci privacy (sincronizzazione impostazioni, nome dispositivo nella telemetria, posizione di sistema, condivisione esperienze) e 2 prestazioni (risparmio energia USB, telemetria di rete NVIDIA).
 - **Build 4.0 ufficiale.** Windows, web, launcher e Android sono allineati a `4.0.0`; gli artefatti stanno in `dist/v4`.
 - **Fast IT/EN protette.** Il bundle PowerShell non è più in chiaro: viene compresso con GZip, cifrato con AES-256-CBC, autenticato con HMAC-SHA256 e incorporato come risorsa binaria.
 - **Web protette.** Web Host e WebSingle usano il payload cifrato (`Runtime.bin`) e il self-test verifica payload, UI, bridge e runtime.
@@ -137,6 +142,11 @@ APK generato in `android/dist/MoliOptimizer-4.0.0-android.apk` (cartella locale,
 - ISO con link ai download ufficiali.
 - Playbook con progetti e tool della community.
 - Ricerca e filtri locali, interfaccia IT/EN.
+
+### Attivazione e avvio
+- Verifica Windows e Office con lettura reale di stato, edizione, versione, build, canale e scadenza.
+- Cambio edizione Windows con `changepk.exe` ufficiale; installazione di Office con `winget` se non è presente.
+- Schermata di avvio con barra di stato reale che termina a scansione completata.
 
 ### Ripristino
 - Ripristino del backup creato prima delle ottimizzazioni.
@@ -332,7 +342,6 @@ Per permessi e richieste: apri una issue nel repository o contatta **Molinays**.
 MoliOptimizer non è affiliato a Microsoft. Windows è un marchio di Microsoft Corporation.
 
 Le ottimizzazioni possono modificare il comportamento del sistema operativo. Verifica sempre il piano, usa il ripristino disponibile e non applicare voci che non comprendi. L'uso dell'app avviene a tuo rischio.
-Questa cosa la scrivo per sicurezza, l'app è testata e funziona bene.
 
 <p align="center">
   <strong>Made by Molinays</strong><br>
