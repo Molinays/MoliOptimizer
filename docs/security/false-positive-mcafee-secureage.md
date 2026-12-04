@@ -4,18 +4,18 @@ This document is meant to request reclassification of MoliOptimizer at McAfee an
 
 ## Application details
 
-- Product: MoliOptimizer v5.0 (web) and MoliOptimizerFast v5.0 (classic)
+- Product: MoliOptimizer v5.2 (web) and MoliOptimizerFast v5.2 (classic)
 - Author: Molinays
-- Version: 5.0.0
+- Version: 5.2.0
 - Repository: https://github.com/Molinays/MoliOptimizer
 - Releases: https://github.com/Molinays/MoliOptimizer/releases
 - Type: Windows optimizer with a web GUI and a classic GUI
 - Engine: PowerShell 5.1, with a C# WebView2 shell in the web edition
-- Signing: the release should be signed with a trusted code-signing certificate before submission
+- Signing: the current build has no trusted code-signing certificate available; submit the exact unsigned release artifact and its hash
 
 ## Files and hashes
 
-Use the hashes from the signed build you submit, not older ones. They are published next to the binaries in `dist/v5/SHA256SUMS.txt`:
+Use the hashes from the exact build you submit, not older ones. They are published next to the binaries in `dist/v5.2/SHA256SUMS.txt`:
 
 ```powershell
 Get-FileHash .\MoliOptimizer.exe -Algorithm SHA256
@@ -72,7 +72,7 @@ Procedure:
 2. Protect the ZIP with the password `infected`.
 3. Upload the file from the form.
 4. Provide the version, SHA-256 hash, detection name and application description.
-5. State that the release will be signed by Molinays once a trusted certificate is available.
+5. State accurately whether the submitted file has a trusted signature; do not describe an unsigned file as signed.
 6. Submit and keep the confirmation.
 
 SecureAge analyzes the file and can forward the reclassification to the engines that detect it.
@@ -87,19 +87,19 @@ Select the submission as a false positive, attach the release file and provide h
 
 ## Text ready for the report
 
-> Subject: False positive report - MoliOptimizer v5.0 - Molinays
+> Subject: False positive report - MoliOptimizer v5.2.0 - Molinays
 >
-> We are reporting a false positive for MoliOptimizer v5.0, a Windows optimization application published by Molinays.
+> We are reporting a false positive for MoliOptimizer v5.2.0, a Windows optimization application published by Molinays.
 >
 > File: [file name]
 > SHA-256: [hash of the signed build]
-> Version: 5.0.0
+> Version: 5.2.0
 > Detection: [exact McAfee/SecureAge name]
 > VirusTotal: [report link]
 >
 > MoliOptimizer scans hardware, installed applications, services and startup entries. It applies only user-selected optimizations, creates a backup before changes, and provides a restore function. The application uses PowerShell 5.1 for system operations and requests administrator rights only for registry, services, Appx and power changes. It does not install a service or driver and does not use command-and-control infrastructure. The web edition serves its UI to WebView2 from memory and does not open an HTTP listener.
 >
-> Please review the detection and allowlist the file if it is confirmed clean. A trusted code-signing certificate is the remaining release step; if a signed artifact is required for the review, request it from Molinays.
+> Please review the detection and reclassify the file if it is confirmed clean. This submitted build is unsigned; a trusted code-signing certificate is not available for it.
 >
 > Repository: https://github.com/Molinays/MoliOptimizer
 
@@ -108,5 +108,5 @@ Select the submission as a false positive, attach the release file and provide h
 - Do not disable McAfee, SecureAge or Defender and do not add exclusions.
 - The payload is a standard compressed archive: UI, bridge and scripts are not loose on disk, but the packaging is not designed to evade an engine. If the vendor asks for an unobfuscated build for analysis, provide the artifact from `Build-All.ps1 -Transparent` together with the signed one.
 - Rescan the file on VirusTotal after the vendor replies and check that the detections are gone.
-- Version 5.0 has already dropped `ps2exe` (Fast), the local HTTP server (web) and the external .NET launcher (WebSingle); if an engine still detects the file, the next step is a trusted signature and vendor reclassification, not more packing.
+- Version 5.2 continues to avoid `ps2exe` (Fast), a local HTTP server (web) and an external .NET launcher (WebSingle). If an engine still detects the file, the appropriate next steps are a trusted signature and vendor reclassification, not additional packing or obfuscation.
 - Each release has new hashes: upload the new files to VirusTotal for a fresh analysis.
