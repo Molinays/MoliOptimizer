@@ -2,7 +2,7 @@
   <img src="docs/images/logo.png" alt="MoliOptimizer" width="96" height="96">
 </p>
 
-<h1 align="center">MoliOptimizer 5.0</h1>
+<h1 align="center">MoliOptimizer 5.2</h1>
 
 <p align="center">
   <strong>User guide.</strong><br>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="Windows" src="https://img.shields.io/badge/WINDOWS-7%20%7C%2010%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white">
-  <img alt="Version" src="https://img.shields.io/badge/VERSION-5.0.0-2563EB?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/VERSION-5.2.0-2563EB?style=flat-square">
 </p>
 
 ---
@@ -27,10 +27,11 @@
 7. [Playbook](#7-playbook)
 8. [Activation and Office](#8-activation-and-office)
 9. [Dangerous](#9-dangerous)
-10. [Restore](#10-restore)
-11. [Updates](#11-updates)
-12. [Questions and common issues](#12-questions-and-common-issues)
-13. [License](#13-license)
+10. [Run Script](#10-run-script)
+11. [Restore](#11-restore)
+12. [Updates](#12-updates)
+13. [Questions and common issues](#13-questions-and-common-issues)
+14. [License](#14-license)
 
 ---
 
@@ -40,12 +41,14 @@ Each package is **a single `.exe`**: no extra files, no installer, no folders ne
 
 | File | Interface | Windows | Notes |
 |---|---|---|---|
-| **MoliOptimizer.exe** | Web (HTML) | 10 and 11, 64-bit | Uses WebView2, already present on up-to-date Windows 10/11. The recommended file on modern PCs. |
-| **MoliOptimizerFast-IT.exe** | Classic, Italian | 7, 8.1, 10 and 11 | No WebView2. Needs PowerShell 5.1, included in Windows 7 and later. |
-| **MoliOptimizerFast-EN.exe** | Classic, English | 7, 8.1, 10 and 11 | Same as above, with an English interface. |
+| **[MoliOptimizer.exe](dist/v5.2/MoliOptimizer.exe)** | Web (HTML) | 10 and 11, 64-bit | Uses WebView2, already present on up-to-date Windows 10/11. The recommended file on modern PCs. |
+| **[MoliOptimizerFast-IT.exe](dist/v5.2/classic/MoliOptimizerFast-IT.exe)** | Classic, Italian | 7, 8.1, 10 and 11 | No WebView2. Needs PowerShell 5.1, included in Windows 7 and later. |
+| **[MoliOptimizerFast-EN.exe](dist/v5.2/classic/MoliOptimizerFast-EN.exe)** | Classic, English | 7, 8.1, 10 and 11 | Same as above, with an English interface. |
+
+Verify downloads with the [SHA-256 checksums](dist/v5.2/SHA256SUMS.txt).
 
 - There is nothing to install and no service keeps running after you close the app.
-- If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**: the exe is not digitally signed. Check the SHA-256 hash published with the release before running it (see [Questions and common issues](#12-questions-and-common-issues)).
+- If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**: the exe is not digitally signed. Check it against the [published SHA-256 checksums](dist/v5.2/SHA256SUMS.txt) before running it (see [Questions and common issues](#12-questions-and-common-issues)).
 - The Fast editions ask for administrator rights at startup (UAC). The Web edition asks only when you apply something: without rights you can still browse the plan.
 
 ---
@@ -53,8 +56,8 @@ Each package is **a single `.exe`**: no extra files, no installer, no folders ne
 ## 2. First launch
 
 1. Start the exe and confirm the administrator prompt, if it appears.
-2. A loading screen with a progress bar appears: interface, catalogs, engine connection and PC scan.
-3. The main window opens when the scan is complete, with the plan already prepared.
+2. The interface opens as soon as it is ready while the read-only PC scan continues in the background.
+3. You can browse the app during the scan; applying system changes stays paused until the personalized plan is ready.
 
 The initial scan is **read-only**: it reads hardware, disks, installed apps, services, startup entries and caches. It changes nothing.
 
@@ -104,7 +107,9 @@ Nothing is applied without an explicit selection and a confirmation.
 
 **Cleanup** — select the items (or the app caches found by the scan) and click **Apply**. The result shows the space actually freed; folders in use may be skipped.
 
-**RAM** — the Memory section shows current usage and can free working memory; it is separate from the optimizations.
+**RAM** — the Memory section shows current usage and runs the deep clean; it is separate from the optimizations.
+
+It can also **re-optimize automatically**: turn on **Re-optimize automatically**, choose the interval in seconds (30 to 86400, with the equivalent in minutes next to it) and the app repeats the deep clean on its own. A red **Stop** button appears while the interval is active. The setting is saved and restored at the next start. While waiting the timer does not poll: it wakes up only at the chosen interval, the RAM readout is refreshed only while this section is open, and no background loop runs. In the web edition the automatic run uses the **administrator session** already active (Request admin); without it the run is skipped instead of showing repeated UAC prompts.
 
 ---
 
@@ -114,14 +119,16 @@ Nothing is applied without an explicit selection and a confirmation.
   <img src="docs/images/readme-04-app-store.png" alt="App Store with the program catalog" width="1000">
 </p>
 
-A catalog of programs installable with **winget** (Chrome, Firefox, 7-Zip, VS Code, system tools and more).
+A catalog of popular programs installable with **winget**: browsers, Windows and developer tools, office and PDF apps, creative software, media players, security tools, communication apps, cloud clients and game launchers. Examples include Chrome, Firefox, 7-Zip, Microsoft 365, Adobe Acrobat Reader, Visual Studio, Android Studio, Figma, Spotify, Steam and Minecraft Launcher.
+
+The catalog contains 280 apps. Their icons are bundled locally so the cards still have artwork when you are offline.
 
 1. Search by name or pick a category.
 2. Select one or more cards.
 3. Click **Install**.
 4. winget downloads and installs the programs from their official sites; the result appears in the Console.
 
-If winget is unavailable, the app says so. The App Store only installs the programs you select: it does not update or remove what is already installed.
+The catalog is curated from packages available in the winget community repository; availability and publisher terms depend on each package. If winget is unavailable, the app says so. The App Store only installs the programs you select: it does not update or remove what is already installed.
 
 ---
 
@@ -161,7 +168,6 @@ This tab reads the real license state: edition, version and build, channel, part
 - **More options** collects the official links: activation settings, support, Store, license details.
 - **Office / Microsoft 365** shows whether Office is installed and its license state. If it is missing, **Install Office** uses winget to install the official Microsoft package; **Official page** opens the Microsoft site.
 
-There are no activators, bypasses or keys here: only Microsoft tools.
 
 ---
 
@@ -184,7 +190,19 @@ If the account is already local, the sign-out button stays disabled: there is no
 
 ---
 
-## 10. Restore
+### Windows Update profiles
+
+The Dangerous tab includes three Windows Update profiles. Review the description before choosing one: pausing updates can delay security fixes. The app asks for confirmation, saves the previous settings and provides a targeted restore action.
+
+---
+
+## 10. Run Script
+
+The **Run Script** page accepts PowerShell code or an HTTPS URL. Load the preview first and inspect the exact code that will run. Execution requires administrator rights and a separate confirmation; arbitrary scripts can make irreversible changes, and this feature does not create an automatic backup. Run only code you understand and trust.
+
+---
+
+## 11. Restore
 
 The Restore tab offers two paths:
 
@@ -197,20 +215,21 @@ The backup is stored in `%ProgramData%\MoliOptimizer\optimization-backup.xml`.
 
 ---
 
-## 11. Updates
+## 12. Updates
 
-The app version is **5.0.0**.
+The app version is **5.2.0**.
 
+- The 5.2.0 executables can be downloaded from the links in [Which file to download](#1-which-file-to-download). Their checksums are in [`dist/v5.2/SHA256SUMS.txt`](dist/v5.2/SHA256SUMS.txt).
 - **Web:** the Info tab checks the latest release, compares versions and, if a newer one exists, shows **Download update**.
 - **Fast:** the Info tab has **Check for updates**. When a new version exists, **Download update** saves the exe of the same edition to `%LOCALAPPDATA%\MoliOptimizer\Updates`, verifies the SHA-256 published with the release and starts the new file.
 
-The download starts only after you confirm and never overwrites the exe that is running. If GitHub is unreachable the app stays usable and explains why.
+In-app updates use GitHub Releases; a version is offered there only after it has been published as a release. The download starts only after you confirm and never overwrites the exe that is running. If GitHub is unreachable the app stays usable and explains why.
 
 Releases page: https://github.com/Molinays/MoliOptimizer/releases/latest
 
 ---
 
-## 12. Questions and common issues
+## 13. Questions and common issues
 
 **Why does it ask for administrator rights?**
 Services, registry, Appx and power settings need elevation. Without UAC the app stays read-only.
@@ -222,13 +241,13 @@ It depends on CPU, disks and the number of installed apps; the first run is the 
 Some items need a sign-out or a restart (network latency, for example). The Console reports the verification of the value that was written.
 
 **Antivirus or SmartScreen flag the exe.**
-The executable is not digitally signed, so it can be reported as a false positive. Download it only from the official releases and compare the hash with the published one:
+The executable is currently unsigned, so Windows may show a publisher warning and some engines may flag it incorrectly. Download it only from the official repository or releases and compare the SHA-256 hash with the [published checksums](dist/v5.2/SHA256SUMS.txt):
 
 ```powershell
 Get-FileHash .\MoliOptimizerFast-IT.exe -Algorithm SHA256
 ```
 
-If the file came from a browser it may be blocked: right-click the exe → **Properties** → **Unblock**. If the antivirus quarantines it, restore it and add an exclusion, or report the false positive to the vendor quoting version 5.0.0.
+If the file came from a browser it may be marked as downloaded: right-click the exe → **Properties** → **Unblock** only after verifying its source and hash. Do not disable antivirus protection or add an exclusion to run an unverified file; submit suspected false positives to the vendor with the release file, detection name and hash. See [the false-positive guide](docs/security/false-positive-mcafee-secureage.md).
 
 **Where are the logs?**
 - Scan errors: `%TEMP%\MoliOptimizer-scan-error.log` (classic) or `%TEMP%\MoliOptimizer-bridge-error.log` (web).
@@ -239,7 +258,7 @@ Yes, but domain administrators may block service and policy changes. Check with 
 
 ---
 
-## 13. License
+## 14. License
 
 **MoliOptimizer is proprietary software.**
 
@@ -252,5 +271,5 @@ MoliOptimizer is not affiliated with Microsoft. Windows is a trademark of Micros
 The optimizations change registry, services and power settings: use them on a PC you control and always read an item's description before applying it. Use is at your own risk.
 
 <p align="center">
-  <sub>MoliOptimizer 5.0.0 · Windows 7/10/11</sub>
+  <sub>MoliOptimizer 5.2.0 · Windows 7/10/11</sub>
 </p>
