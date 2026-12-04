@@ -107,9 +107,12 @@ Nothing is applied without an explicit selection and a confirmation.
 
 **Cleanup** — select the items (or the app caches found by the scan) and click **Apply**. The result shows the space actually freed; folders in use may be skipped.
 
-**RAM** — the Memory section shows current usage and runs the deep clean; it is separate from the optimizations.
+**RAM** — the Memory section shows current usage and offers two profiles; it is separate from the optimizations.
 
-It can also **re-optimize automatically**: turn on **Re-optimize automatically**, choose the interval in seconds (30 to 86400, with the equivalent in minutes next to it) and the app repeats the deep clean on its own. A red **Stop** button appears while the interval is active. The setting is saved and restored at the next start. While waiting the timer does not poll: it wakes up only at the chosen interval, the RAM readout is refreshed only while this section is open, and no background loop runs. In the web edition the automatic run uses the **administrator session** already active (Request admin); without it the run is skipped instead of showing repeated UAC prompts.
+- **Gaming (no lag)** — the default. Clears the registry cache and trims the working set of background programs over 64 MB, never the foreground one. It leaves the standby list and the file cache intact, so the PC is not slow for 3–5 seconds after the clean.
+- **Deep clean** — the full multi-pass clean: registry and hive, standby/modified/inactive lists, combined pages, system file cache and every process working set. It recovers more RAM, but the first seconds afterwards can feel slow.
+
+It can also **re-optimize automatically**: turn on **Re-optimize automatically**, pick the profile to repeat in the selector and choose the interval in seconds (30 to 86400, with the equivalent in minutes next to it). The app then repeats that profile on its own. A red **Stop** button appears while the interval is active. The setting is saved and restored at the next start. While waiting the timer does not poll: it wakes up only at the chosen interval, the RAM readout is refreshed only while this section is open, and no background loop runs. In the web edition the automatic run uses the **administrator session** already active (Request admin); without it the run is skipped instead of showing repeated UAC prompts.
 
 ---
 
