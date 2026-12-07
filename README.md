@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>User guide.</strong><br>
-  Scan your PC, apply only the optimizations you pick, back up and restore. + Gaming Optimization
+  Scan your PC, apply only the optimizations you pick, back up and restore. + Ram Gaming Optimization
 </p>
 
 <p align="center">
