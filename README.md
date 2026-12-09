@@ -259,7 +259,7 @@ If the file came from a browser it may be marked as downloaded: right-click the 
 **Can I use it on a company PC?**
 Yes, but domain administrators may block service and policy changes. Check with whoever manages the network before applying the extreme items.
 
----
+----
 
 ## 14. License
 
