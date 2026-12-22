@@ -2,7 +2,7 @@
   <img src="docs/images/logo.png" alt="MoliOptimizer" width="96" height="96">
 </p>
 
-<h1 align="center">MoliOptimizer 5.2</h1>
+<h1 align="center">MoliOptimizer 5.4</h1>
 
 <p align="center">
   <strong>User guide.</strong><br>
@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="Windows" src="https://img.shields.io/badge/WINDOWS-7%20%7C%2010%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white">
-  <img alt="Version" src="https://img.shields.io/badge/VERSION-5.2.0-2563EB?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/VERSION-5.4.0-2563EB?style=flat-square">
 </p>
 
 ---
@@ -41,14 +41,14 @@ Each package is **a single `.exe`**: no extra files, no installer, no folders ne
 
 | File | Interface | Windows | Notes |
 |---|---|---|---|
-| **[MoliOptimizer.exe](dist/v5.2/MoliOptimizer.exe)** | Web (HTML) | 10 and 11, 64-bit | Uses WebView2, already present on up-to-date Windows 10/11. The recommended file on modern PCs. |
-| **[MoliOptimizerFast-IT.exe](dist/v5.2/classic/MoliOptimizerFast-IT.exe)** | Classic, Italian | 7, 8.1, 10 and 11 | No WebView2. Needs PowerShell 5.1, included in Windows 7 and later. |
-| **[MoliOptimizerFast-EN.exe](dist/v5.2/classic/MoliOptimizerFast-EN.exe)** | Classic, English | 7, 8.1, 10 and 11 | Same as above, with an English interface. |
+| **[MoliOptimizer.exe](dist/v5.4/MoliOptimizer.exe)** | Web (HTML) | 10 and 11, 64-bit | Uses WebView2, already present on up-to-date Windows 10/11. The recommended file on modern PCs. |
+| **[MoliOptimizerFast-IT.exe](dist/v5.4/classic/MoliOptimizerFast-IT.exe)** | Classic, Italian | 7, 8.1, 10 and 11 | No WebView2. Needs PowerShell 5.1, included in Windows 7 and later. |
+| **[MoliOptimizerFast-EN.exe](dist/v5.4/classic/MoliOptimizerFast-EN.exe)** | Classic, English | 7, 8.1, 10 and 11 | Same as above, with an English interface. |
 
-Verify downloads with the [SHA-256 checksums](dist/v5.2/SHA256SUMS.txt).
+Verify downloads with the [SHA-256 checksums](dist/v5.4/SHA256SUMS.txt).
 
 - There is nothing to install and no service keeps running after you close the app.
-- If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**: the exe is not digitally signed. Check it against the [published SHA-256 checksums](dist/v5.2/SHA256SUMS.txt) before running it (see [Questions and common issues](#12-questions-and-common-issues)).
+- If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**: the exe is not digitally signed. Check it against the [published SHA-256 checksums](dist/v5.4/SHA256SUMS.txt) before running it (see [Questions and common issues](#12-questions-and-common-issues)).
 - The Fast editions ask for administrator rights at startup (UAC). The Web edition asks only when you apply something: without rights you can still browse the plan.
 
 ---
@@ -109,10 +109,12 @@ Nothing is applied without an explicit selection and a confirmation.
 
 **RAM** — the Memory section shows current usage and offers two profiles; it is separate from the optimizations.
 
-- **Gaming (no lag)** — the default. Clears the registry cache and trims the working set of background programs over 64 MB, never the foreground one. It leaves the standby list and the file cache intact, so the PC is not slow for 3–5 seconds after the clean.
+- **Gaming (no lag)** — the default. Trims only background programs over 64 MB that were idle during a one-second CPU sample. The window in use, the Windows shell, games, anti-cheat, game launchers and streaming tools are left alone, as are the standby list and the file cache, so there is no 3–5 second slowdown afterwards.
 - **Deep clean** — the full multi-pass clean: registry and hive, standby/modified/inactive lists, combined pages, system file cache and every process working set. It recovers more RAM, but the first seconds afterwards can feel slow.
 
-It can also **re-optimize automatically**: turn on **Re-optimize automatically**, pick the profile to repeat in the selector and choose the interval in seconds (30 to 86400, with the equivalent in minutes next to it). The app then repeats that profile on its own. A red **Stop** button appears while the interval is active. The setting is saved and restored at the next start. While waiting the timer does not poll: it wakes up only at the chosen interval, the RAM readout is refreshed only while this section is open, and no background loop runs. In the web edition the automatic run uses the **administrator session** already active (Request admin); without it the run is skipped instead of showing repeated UAC prompts.
+It can also **re-optimize automatically**: turn on **Re-optimize automatically**, pick the profile to repeat in the selector and choose the interval in seconds (30 to 86400, with the equivalent in minutes next to it). You can also make it run only when free RAM drops below 2, 4, 6 or 8 GB. The app then repeats that profile on its own. A red **Stop** button appears while the interval is active. The setting is saved and restored at the next start. While waiting the timer does not poll: it wakes up only at the chosen interval, the RAM readout is refreshed only while this section is open, and no background loop runs. In the web edition the automatic run uses the **administrator session** already active (Request admin); without it the run is skipped instead of showing repeated UAC prompts.
+
+**Games** — the Games section has profiles for 33 competitive FPS and PvP titles and detects the installed ones. Each profile separates what the app applies (GPU preference on PCs with two or more cards, fullscreen-optimization flag, existing entries in the game's configuration file where that is tolerated, always with a backup and an undo) from the settings to change in the game. It also checks display refresh rate, background recording, Game Mode, GPU scheduling, memory speed and driver age. No injection and no changes to game processes; no FPS percentage is promised. Criteria and sources: [docs/game-profiles-sources.md](docs/game-profiles-sources.md).
 
 ---
 
@@ -180,7 +182,27 @@ This tab reads the real license state: edition, version and build, channel, part
   <img src="docs/images/readme-02-pericolosa.png" alt="Dangerous zone with Windows account and extreme optimizations" width="1000">
 </p>
 
-The dangerous zone holds the extreme items (Windows Update, search, printing, remote desktop, telemetry, hardware tweaks). Every item is saved in the backup and can be undone with **Restore**, but it can break Windows features: read it before applying.
+The dangerous zone holds the extreme items (Windows Update, search, printing, remote desktop, telemetry, hardware tweaks). The items in the list are saved in the backup and can be undone with **Restore**, but they can break Windows features: read them before applying.
+
+### Full removal (irreversible)
+
+These two actions **cannot be undone with Restore**. Back up your data first.
+
+**Uninstall all Microsoft Store apps** removes every Store app for all users, including the ones you installed, together with the data stored inside them. You see the exact list before confirming. Microsoft Store, winget, display languages, codecs, Windows Security and driver control panels (NVIDIA, AMD, Intel, Realtek...) are kept, so you can reinstall what you need.
+
+**Tiny10 Mode** strips Windows down to the minimum. It requires Windows 10 (1809 or later) or 11, can take more than half an hour and starts only after you type `TINY10`.
+
+| Step | What happens | Restore |
+|---|---|---|
+| Microsoft Store apps | All removed, including the Store | No |
+| Microsoft Edge | Browser uninstalled; WebView2 stays | No |
+| OneDrive | Program uninstalled; your files stay. Skipped if Desktop, Documents or Pictures are inside OneDrive | No |
+| Optional features | Internet Explorer, Media Player, WordPad, Paint, fax and scan, speech, face and handwriting recognition | No |
+| Services | Telemetry, Xbox, maps, indexing, Remote Desktop and similar disabled | Yes |
+| Privacy and tasks | Every tweak in the Privacy tab, plus visual effects and background apps | Yes |
+| Deep cleanup | Temporary files, caches, old component versions; installed updates can no longer be uninstalled | No |
+
+File Explorer, Settings, network, audio, printing, Windows Update, Microsoft Defender, winget, drivers, your programs and your files are kept. If one step fails the others continue, and the summary lists what failed. Restart Windows when it finishes. Edge is removed too: install another browser first, or later from the **App Store** page. To get the Store back, run `wsreset -i`.
 
 ### Windows account
 
@@ -220,9 +242,9 @@ The backup is stored in `%ProgramData%\MoliOptimizer\optimization-backup.xml`.
 
 ## 12. Updates
 
-The app version is **5.2.0**.
+The app version is **5.4.0**.
 
-- The 5.2.0 executables can be downloaded from the links in [Which file to download](#1-which-file-to-download). Their checksums are in [`dist/v5.2/SHA256SUMS.txt`](dist/v5.2/SHA256SUMS.txt).
+- The 5.4.0 executables can be downloaded from the links in [Which file to download](#1-which-file-to-download). Their checksums are in [`dist/v5.4/SHA256SUMS.txt`](dist/v5.4/SHA256SUMS.txt).
 - **Web:** the Info tab checks the latest release, compares versions and, if a newer one exists, shows **Download update**.
 - **Fast:** the Info tab has **Check for updates**. When a new version exists, **Download update** saves the exe of the same edition to `%LOCALAPPDATA%\MoliOptimizer\Updates`, verifies the SHA-256 published with the release and starts the new file.
 
@@ -244,7 +266,7 @@ It depends on CPU, disks and the number of installed apps; the first run is the 
 Some items need a sign-out or a restart (network latency, for example). The Console reports the verification of the value that was written.
 
 **Antivirus or SmartScreen flag the exe.**
-The executable is currently unsigned, so Windows may show a publisher warning and some engines may flag it incorrectly. Download it only from the official repository or releases and compare the SHA-256 hash with the [published checksums](dist/v5.2/SHA256SUMS.txt):
+The executable is currently unsigned, so Windows may show a publisher warning and some engines may flag it incorrectly. Download it only from the official repository or releases and compare the SHA-256 hash with the [published checksums](dist/v5.4/SHA256SUMS.txt):
 
 ```powershell
 Get-FileHash .\MoliOptimizerFast-IT.exe -Algorithm SHA256
@@ -259,7 +281,7 @@ If the file came from a browser it may be marked as downloaded: right-click the 
 **Can I use it on a company PC?**
 Yes, but domain administrators may block service and policy changes. Check with whoever manages the network before applying the extreme items.
 
-----
+---
 
 ## 14. License
 
@@ -274,5 +296,5 @@ MoliOptimizer is not affiliated with Microsoft. Windows is a trademark of Micros
 The optimizations change registry, services and power settings: use them on a PC you control and always read an item's description before applying it. Use is at your own risk.
 
 <p align="center">
-  <sub>MoliOptimizer 5.2.0 · Windows 7/10/11</sub>
+  <sub>MoliOptimizer 5.4.0 · Windows 7/10/11</sub>
 </p>
