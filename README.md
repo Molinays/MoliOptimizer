@@ -11,7 +11,7 @@
 
 <p align="center">
   <img alt="Windows" src="https://img.shields.io/badge/WINDOWS-7%20%7C%2010%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white">
-  <img alt="Version" src="https://img.shields.io/badge/VERSION-5.4.6-2563EB?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/VERSION-5.4.7-2563EB?style=flat-square">
 </p>
 
 ---
@@ -41,14 +41,14 @@ Each package is **a single `.exe`**: no extra files, no installer, no folders ne
 
 | File | Interface | Windows | Notes |
 |---|---|---|---|
-| **[MoliOptimizer.exe](dist/v5.4.6/MoliOptimizer.exe)** | Web (HTML) | 10 and 11, 64-bit | Uses WebView2: if it is missing, as on a freshly installed Windows, the app downloads and installs it from Microsoft at first start. The recommended file on modern PCs. |
-| **[MoliOptimizerFast-IT.exe](dist/v5.4.6/classic/MoliOptimizerFast-IT.exe)** | Classic, Italian | 7, 8.1, 10 and 11 | No WebView2. Needs PowerShell 5.1, included in Windows 7 and later. |
-| **[MoliOptimizerFast-EN.exe](dist/v5.4.6/classic/MoliOptimizerFast-EN.exe)** | Classic, English | 7, 8.1, 10 and 11 | Same as above, with an English interface. |
+| **[MoliOptimizer.exe](dist/v5.4.7/MoliOptimizer.exe)** | Web (HTML) | 10 and 11, 64-bit | Uses WebView2: if it is missing, as on a freshly installed Windows, the app downloads and installs it from Microsoft at first start. The recommended file on modern PCs. |
+| **[MoliOptimizerFast-IT.exe](dist/v5.4.7/classic/MoliOptimizerFast-IT.exe)** | Classic, Italian | 7, 8.1, 10 and 11 | No WebView2. Needs PowerShell 5.1, included in Windows 7 and later. |
+| **[MoliOptimizerFast-EN.exe](dist/v5.4.7/classic/MoliOptimizerFast-EN.exe)** | Classic, English | 7, 8.1, 10 and 11 | Same as above, with an English interface. |
 
-Verify downloads with the [SHA-256 checksums](dist/v5.4.6/SHA256SUMS.txt).
+Verify downloads with the [SHA-256 checksums](dist/v5.4.7/SHA256SUMS.txt).
 
 - There is nothing to install and no service keeps running after you close the app.
-- If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**: the exe is not digitally signed. Check it against the [published SHA-256 checksums](dist/v5.4.6/SHA256SUMS.txt) before running it (see [Questions and common issues](#12-questions-and-common-issues)).
+- If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**: the exe is not digitally signed. Check it against the [published SHA-256 checksums](dist/v5.4.7/SHA256SUMS.txt) before running it (see [Questions and common issues](#12-questions-and-common-issues)).
 - The Fast editions ask for administrator rights at startup (UAC). The Web edition asks on its first screen, before the scan. If you decline, you can try again or continue in read-only mode.
 
 ---
@@ -79,7 +79,7 @@ At the top there are three tiles: **PC score**, **free RAM** and **recoverable c
 | **Performance** | Power plan, Game Mode, TRIM, animations, network latency and hardware tweaks. |
 | **Services** | Windows services with the recommended startup type. |
 | **Startup** | Programs that start with Windows. |
-| **Cleanup** | Temporary files, app caches and leftovers; duplicate power plans and drive optimization. |
+| **Cleanup** | Temporary files, app and developer caches, old update installers and leftovers; duplicate power plans and drive optimization. Heavy operations warn you if a game is running. |
 | **Restore** | Back to the backup or to Windows defaults. |
 
 **How to apply something**
@@ -242,9 +242,9 @@ The backup is stored in `%ProgramData%\MoliOptimizer\optimization-backup.xml`.
 
 ## 12. Updates
 
-The app version is **5.4.6**.
+The app version is **5.4.7**.
 
-- The 5.4.6 executables can be downloaded from the links in [Which file to download](#1-which-file-to-download). Their checksums are in [`dist/v5.4.6/SHA256SUMS.txt`](dist/v5.4.6/SHA256SUMS.txt).
+- The 5.4.7 executables can be downloaded from the links in [Which file to download](#1-which-file-to-download). Their checksums are in [`dist/v5.4.7/SHA256SUMS.txt`](dist/v5.4.7/SHA256SUMS.txt).
 - **Web:** the Info tab checks the latest release, compares versions and, if a newer one exists, shows **Download update**.
 - **Fast:** the Info tab has **Check for updates**. When a new version exists, **Download update** saves the exe of the same edition to `%LOCALAPPDATA%\MoliOptimizer\Updates`, verifies the SHA-256 published with the release and starts the new file.
 
@@ -266,7 +266,7 @@ It depends on CPU, disks and the number of installed apps; the first run is the 
 Some items need a sign-out or a restart (network latency, for example). The Console reports the verification of the value that was written.
 
 **Antivirus or SmartScreen flag the exe.**
-The executable is currently unsigned, so Windows may show a publisher warning and some engines may flag it incorrectly. Download it only from the official repository or releases and compare the SHA-256 hash with the [published checksums](dist/v5.4.6/SHA256SUMS.txt):
+The executable is currently unsigned, so Windows may show a publisher warning and some engines may flag it incorrectly. Download it only from the official repository or releases and compare the SHA-256 hash with the [published checksums](dist/v5.4.7/SHA256SUMS.txt):
 
 ```powershell
 Get-FileHash .\MoliOptimizerFast-IT.exe -Algorithm SHA256
@@ -296,5 +296,5 @@ MoliOptimizer is not affiliated with Microsoft. Windows is a trademark of Micros
 The optimizations change registry, services and power settings: use them on a PC you control and always read an item's description before applying it. Use is at your own risk.
 
 <p align="center">
-  <sub>MoliOptimizer 5.4.6 · Windows 7/10/11</sub>
+  <sub>MoliOptimizer 5.4.7 · Windows 7/10/11</sub>
 </p>
